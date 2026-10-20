@@ -36,18 +36,30 @@ package Rocket
 }
 ```
 
-## Using astropy quantities
+## Using quantity objects (pint or astropy)
 
-If you prefer, pass an astropy `Quantity` and the unit is derived from it:
+If you prefer, pass a **pint** or **astropy** `Quantity` and the unit is
+derived from it — either works as a drop-in convenience:
 
 ```python
+# pint
+import pint
+ureg = pint.UnitRegistry()
+Attribute('mass', value=1000 * ureg.kg)   # attribute mass = 1000[kg];
+
+# astropy (the original Quantity integration, still supported)
 import astropy.units as u
-Attribute('mass', value=1000 * u.kg)
+Attribute('mass', value=1000 * u.kg)      # attribute mass = 1000[kg];
 ```
 
-The sysml2py **runtime itself is pure standard library** — astropy is not
-bundled. If you use this form, add `import astropy.units as u` and an
-`astropy` dependency to your own project.
+Both render composite units faithfully, e.g.
+`9.8 * ureg.m / ureg.s**2` → `attribute accel = 9.8[m/s**2];`, and both
+import the unit as a `public import` in the right namespace (SI base units
+→ `SI::`, imperial → `USCustomaryUnits::`).
+
+The sysml2py **runtime itself is pure standard library** — pint/astropy are
+not bundled. If you use a Quantity form, add the import and a
+`pint`/`astropy` dependency to your own project.
 
 ## Composite units
 
