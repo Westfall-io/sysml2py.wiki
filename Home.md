@@ -14,6 +14,7 @@ For the project overview and the story behind the 1.0.0 overhaul, see the
 - [Units](Units) — value-bearing attributes and automatic SI imports
 - [Provenance](Provenance) — reproducing exactly which inputs built your wheel
 - [Migrating from 0.5.x](Migrating-from-0.5.x) — what changed and how to move
+- [**Class Catalog**](Class-Catalog) — every generated class, with worked examples
 
 ---
 
